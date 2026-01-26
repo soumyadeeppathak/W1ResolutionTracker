@@ -1,0 +1,65 @@
+# Workflow Status Template
+
+# This tracks progress through BMM methodology Analysis, Planning, and Solutioning phases.
+# Implementation phase is tracked separately in sprint-status.yaml
+
+# STATUS DEFINITIONS:
+# ==================
+# Initial Status (before completion):
+#   - required: Must be completed to progress
+#   - optional: Can be completed but not required
+#   - recommended: Strongly suggested but not required
+#   - conditional: Required only if certain conditions met (e.g., if_has_ui)
+#
+# Completion Status:
+#   - {file-path}: File created/found (e.g., "docs/product-brief.md")
+#   - skipped: Optional/conditional workflow that was skipped
+
+generated: "2026-01-25T23:25:00+05:30"
+project: "ResolutionTracker"
+project_description: "Create a personal resolution tracker using AI. System to set, monitor, achieve goals. NLP for updates/feedback."
+project_type: "new"
+selected_track: "method"
+field_type: "greenfield"
+workflow_path: "_bmad/bmm/workflows/workflow-status/paths/method-greenfield.yaml"
+workflow_status:
+  - id: "product-brief"
+    status: "_bmad-output/planning-artifacts/product-brief-ResolutionTracker-2026-01-25.md"
+    agent: "analyst"
+    command: "/bmad:bmm:workflows:create-product-brief"
+
+  - id: "prd"
+    status: "_bmad-output/planning-artifacts/prd.md"
+    agent: "pm"
+    command: "/bmad:bmm:workflows:create-prd"
+
+  - id: "create-ux-design"
+    status: "conditional"
+    agent: "ux-designer"
+    command: "/bmad:bmm:workflows:create-ux-design"
+    check: "if_has_ui"
+
+  - id: "create-architecture"
+    status: "required"
+    agent: "architect"
+    command: "/bmad:bmm:workflows:create-architecture"
+
+  - id: "create-epics-and-stories"
+    status: "required"
+    agent: "pm"
+    command: "/bmad:bmm:workflows:create-epics-and-stories"
+
+  - id: "test-design"
+    status: "optional"
+    agent: "tea"
+    command: "/bmad:bmm:workflows:test-design"
+
+  - id: "implementation-readiness"
+    status: "required"
+    agent: "architect"
+    command: "/bmad:bmm:workflows:implementation-readiness"
+
+  - id: "sprint-planning"
+    status: "required"
+    agent: "sm"
+    command: "/bmad:bmm:workflows:sprint-planning"
